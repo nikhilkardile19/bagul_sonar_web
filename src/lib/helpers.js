@@ -5,7 +5,10 @@ import { site } from '../config/site'
 // Accepts an Unsplash id ("photo-…"), a full URL or a local path.
 export function imgUrl(src, w = 1000, h) {
   if (!src) return ''
-  if (src.startsWith('http') || src.startsWith('/')) return src
+  if (src.startsWith('http')) return src
+  // Local files in public/ ("/images/x.jpg") must include the base path when
+  // the site is served from a sub-folder (e.g. GitHub Pages).
+  if (src.startsWith('/')) return import.meta.env.BASE_URL + src.slice(1)
   const size = h ? `&h=${h}` : ''
   return `https://images.unsplash.com/${src}?auto=format&fit=crop&w=${w}${size}&q=75`
 }
@@ -18,7 +21,7 @@ export const imgSrcSet = (src, widths = [400, 700, 1000, 1400]) =>
 export function whatsappLink(product) {
   let text = 'Hello Bagul Sonar,\n\nI would like to know more about your jewellery.'
   if (product) {
-    const url = `${window.location.origin}/product/${product.slug}`
+    const url = `${window.location.origin}${import.meta.env.BASE_URL}product/${product.slug}`
     text = `Hello Bagul Sonar,\n\nI am interested in the following jewellery design:\n\nProduct Name: ${product.name}\nSKU: ${product.sku}\nProduct URL: ${url}\n\nPlease share more details.`
   }
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`

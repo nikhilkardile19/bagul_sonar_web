@@ -33,3 +33,5 @@ src/
 Enquiries are currently saved in the visitor's browser (`localStorage`) and the visitor gets a reference number. When the admin panel/backend is built, replace `submitEnquiry` in `src/lib/helpers.js` with a POST to the API.
 
 Hosting: works on any static host. `public/_redirects` (Netlify) and `vercel.json` (Vercel) send every route to `index.html`.
+
+**GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: repo **Settings → Pages → Source: GitHub Actions**. The site is served at `https://<owner>.github.io/<repo>/`. The workflow sets `BASE_PATH` so routes and assets work under that sub-folder, and copies `index.html` to `404.html` so deep links load. With a custom domain, set `BASE_PATH` to `/` in the workflow.
