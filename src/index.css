@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8F5EF;
+  --color-ivory: #FFFDF9;
+  --color-gold: #A77B3D;
+  --color-gold-light: #D4B477;
+  --color-gold-deep: #8A6430;
+  --color-brown: #30271F;
+  --color-night: #241D17;
+  --color-ink: #292929;
+  --color-muted: #766D63;
+  --color-line: #E9E1D5;
+  --color-sand: #CFC4B4;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-fade-up: fade-up .7s cubic-bezier(.2,.7,.2,1) both;
+  --animate-fade-in: fade-in .3s ease both;
+  @keyframes fade-up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-brown font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  ::selection { background: var(--color-gold-light); color: var(--color-brown); }
+}
+
+@utility container-x { margin-inline: auto; width: 100%; max-width: 1280px; padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; } @media (width >= 64rem) { padding-inline: 2.5rem; } }
+@utility eyebrow { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .24em; color: var(--color-gold-deep); }
+@utility btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .625rem; padding-inline: 1.75rem; white-space: nowrap;
+  font-size: .875rem; font-weight: 600; letter-spacing: .025em; transition: background-color .2s, color .2s, border-color .2s; cursor: pointer;
+  &:disabled { opacity: .6; } }
+@utility btn-gold { @apply btn bg-gold text-ivory hover:bg-gold-deep; }
+@utility btn-dark { @apply btn bg-brown text-ivory hover:bg-night; }
+@utility btn-outline { @apply btn border border-brown text-brown hover:bg-brown hover:text-ivory; }
+@utility btn-outline-light { @apply btn border border-gold-light text-ivory hover:bg-gold-light hover:text-brown; }
+@utility link-underline { border-bottom: 1px solid currentColor; padding-bottom: 2px; font-size: .875rem; font-weight: 500; transition: color .2s;
+  &:hover { color: var(--color-gold-deep); } }
+@utility field { width: 100%; border: 1px solid #D9CEBD; background: var(--color-ivory); padding: .75rem .875rem; font-size: 15px; color: var(--color-ink);
+  &::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
+  &:focus { border-color: var(--color-gold); outline: none; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
